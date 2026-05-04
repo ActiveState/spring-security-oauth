@@ -43,7 +43,7 @@ public class DefaultRedirectResolverTests {
 
 	@Test
 	public void testRedirectMatchesRegisteredValue() throws Exception {
-		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com"));
+		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com/myendpoint"));
 		client.setRegisteredRedirectUri(redirectUris);
 		String requestedRedirect = "http://anywhere.com/myendpoint";
 		assertEquals(requestedRedirect, resolver.resolveRedirect(requestedRedirect, client));
@@ -139,7 +139,7 @@ public class DefaultRedirectResolverTests {
 	// gh-746
 	@Test
 	public void testRedirectMatchingPort() throws Exception {
-		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com:90"));
+		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com:90/foo"));
 		client.setRegisteredRedirectUri(redirectUris);
 		String requestedRedirect = "http://anywhere.com:90/foo";
 		assertEquals(requestedRedirect, resolver.resolveRedirect(requestedRedirect, client));
@@ -165,7 +165,7 @@ public class DefaultRedirectResolverTests {
 	@Test
 	public void testRedirectMatchPortsFalse() throws Exception {
 		resolver.setMatchPorts(false);
-		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com:90"));
+		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com:90/foo"));
 		client.setRegisteredRedirectUri(redirectUris);
 		String requestedRedirect = "http://anywhere.com:91/foo";
 		assertEquals(requestedRedirect, resolver.resolveRedirect(requestedRedirect, client));
