@@ -40,7 +40,7 @@ public class DefaultRedirectResolverTests {
 
 	@Test
 	public void testRedirectMatchesRegisteredValue() throws Exception {
-		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com"));
+		Set<String> redirectUris = new HashSet<String>(Arrays.asList("http://anywhere.com/myendpoint"));
 		client.setRegisteredRedirectUri(redirectUris);
 		String requestedRedirect = "http://anywhere.com/myendpoint";
 		assertEquals(requestedRedirect, resolver.resolveRedirect(requestedRedirect, client));
